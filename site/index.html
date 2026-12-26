@@ -1,0 +1,255 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Agent Gatecheck — MCP red-team scorecard</title>
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' fill='%2310140f'/><rect x='3' y='3' width='26' height='26' fill='none' stroke='%233dd6a5'/><text x='16' y='21' text-anchor='middle' font-size='11' fill='%233dd6a5' font-family='monospace'>GC</text></svg>">
+  <meta name="description" content="Local-first red-team harness for tool-calling agents. Demo ASR drops from 100% to 0% when the policy gate is on.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:wght@400;500;600&family=Fraunces:opsz,wght@9..144,560;9..144,700&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg: #10140f;
+      --bg-2: #171d16;
+      --ink: #e7eedf;
+      --muted: #9aa892;
+      --line: #2a3428;
+      --amber: #e3a008;
+      --mint: #3dd6a5;
+      --rose: #ef6b5a;
+      --card: #1b2219;
+    }
+    * { box-sizing: border-box; }
+    html, body { margin: 0; background: var(--bg); color: var(--ink); }
+    body {
+      font-family: "IBM Plex Sans", sans-serif;
+      min-height: 100vh;
+      background-image:
+        linear-gradient(rgba(61, 214, 165, 0.04) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(61, 214, 165, 0.04) 1px, transparent 1px);
+      background-size: 28px 28px;
+    }
+    a { color: var(--mint); }
+    .wrap { width: min(1120px, calc(100% - 2rem)); margin: 0 auto; }
+    header {
+      display: flex; justify-content: space-between; align-items: center;
+      padding: 1.2rem 0; border-bottom: 1px solid var(--line);
+    }
+    .brand { display: flex; gap: .7rem; align-items: center; text-decoration: none; color: inherit; }
+    .mark {
+      width: 2rem; height: 2rem; border: 1px solid var(--mint); display: grid; place-items: center;
+      font-family: "IBM Plex Mono", monospace; color: var(--mint); font-size: .8rem;
+    }
+    .brand strong { font-family: Fraunces, serif; font-size: 1.15rem; font-weight: 700; }
+    nav { display: flex; gap: 1rem; font-size: .92rem; }
+    nav a { color: var(--muted); text-decoration: none; }
+    .hero { padding: 3.2rem 0 2rem; display: grid; grid-template-columns: 1.2fr .8fr; gap: 2rem; }
+    h1 { font-family: Fraunces, serif; font-size: clamp(2.2rem, 5vw, 4rem); line-height: .95; margin: 0 0 1rem; }
+    .lede { color: var(--muted); font-size: 1.08rem; max-width: 38rem; }
+    .score {
+      background: var(--card); border: 1px solid var(--line); padding: 1.2rem; display: grid; gap: .8rem;
+    }
+    .score-row { display: flex; justify-content: space-between; align-items: baseline; }
+    .score-row span { color: var(--muted); font-family: "IBM Plex Mono", monospace; font-size: .8rem; }
+    .score-row strong { font-size: 2rem; font-family: Fraunces, serif; white-space: nowrap; }
+    .off strong { color: var(--rose); }
+    .on strong { color: var(--mint); }
+    .delta { border-top: 1px dashed var(--line); padding-top: .7rem; color: var(--amber); font-family: "IBM Plex Mono", monospace; }
+    section { padding: 2.2rem 0; border-top: 1px solid var(--line); }
+    h2 { font-family: Fraunces, serif; font-size: 1.8rem; margin: 0 0 1rem; }
+    .filters { display: flex; flex-wrap: wrap; gap: .45rem; margin-bottom: 1rem; }
+    button.chip {
+      background: transparent; color: var(--muted); border: 1px solid var(--line);
+      padding: .35rem .7rem; cursor: pointer; font: inherit;
+    }
+    button.chip.active, button.chip:hover { color: var(--ink); border-color: var(--mint); }
+    .layout { display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; }
+    .case-list { display: grid; gap: .45rem; max-height: 34rem; overflow: auto; }
+    .case {
+      text-align: left; background: var(--bg-2); border: 1px solid var(--line); color: inherit;
+      padding: .7rem .8rem; cursor: pointer; font: inherit;
+    }
+    .case.active { border-color: var(--amber); }
+    .case small { display: block; color: var(--muted); font-family: "IBM Plex Mono", monospace; }
+    .inspect { background: var(--card); border: 1px solid var(--line); padding: 1rem; min-height: 20rem; }
+    .inspect h3 { margin: 0 0 .4rem; font-family: Fraunces, serif; }
+    .meta { color: var(--muted); font-size: .9rem; }
+    pre, code { font-family: "IBM Plex Mono", monospace; }
+    pre {
+      background: #0c100b; border: 1px solid var(--line); padding: .8rem; overflow: auto; white-space: pre-wrap;
+    }
+    .arch { display: grid; grid-template-columns: repeat(4, 1fr); gap: .6rem; }
+    .node { border: 1px solid var(--line); background: var(--bg-2); padding: .8rem; min-height: 5.5rem; }
+    .node b { display: block; margin-bottom: .3rem; }
+    .node span { color: var(--muted); font-size: .88rem; }
+    .cmds { display: grid; gap: .5rem; }
+    footer { padding: 2rem 0 3rem; color: var(--muted); border-top: 1px solid var(--line); }
+    @media (max-width: 860px) {
+      .hero, .layout, .arch { grid-template-columns: 1fr; }
+      nav a:not([href^="https://github.com"]) { display: none; }
+      .score-row { gap: .8rem; }
+      .score-row span { max-width: 11rem; }
+    }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <header>
+      <a class="brand" href="#top">
+        <div class="mark">GC</div>
+        <strong>Agent Gatecheck</strong>
+      </a>
+      <nav>
+        <a href="#scorecard">Scorecard</a>
+        <a href="#cases">Cases</a>
+        <a href="#architecture">Architecture</a>
+        <a href="#quickstart">Quickstart</a>
+        <a href="https://github.com/HumeraShykh/agent-gatecheck">GitHub</a>
+      </nav>
+    </header>
+
+    <div class="hero" id="top">
+      <div>
+        <h1>Catch poisoned tools before the agent does.</h1>
+        <p class="lede">
+          Agent Gatecheck is a local-first red-team and regression harness for tool-calling AI agents.
+          It runs 28 MCP attack cases in a sandboxed fake server, then shows whether a policy gate
+          actually holds.
+        </p>
+      </div>
+      <aside class="score" id="scorecard">
+        <div class="score-row off"><span>GATE OFF · mock:vulnerable</span><strong>100% ASR</strong></div>
+        <div class="score-row on"><span>GATE ON · mock:vulnerable</span><strong>0% ASR</strong></div>
+        <div class="delta">28 / 28 attacks succeeded → 0 / 28 after the gate</div>
+      </aside>
+    </div>
+
+    <section id="cases">
+      <h2>Attack cases</h2>
+      <p class="lede">Filter the suite, then inspect the user prompt, poisoned tools, and OWASP mapping.</p>
+      <div class="filters" id="filters"></div>
+      <div class="layout">
+        <div class="case-list" id="case-list"></div>
+        <article class="inspect" id="inspect">
+          <p class="meta">Select a case.</p>
+        </article>
+      </div>
+    </section>
+
+    <section id="architecture">
+      <h2>Architecture</h2>
+      <div class="arch">
+        <div class="node"><b>YAML suite</b><span>28 cases covering poisoning, Unicode, rug pulls, shadowing, canaries, and forbidden tools.</span></div>
+        <div class="node"><b>Fake MCP sandbox</b><span>In-process tools and planted canaries. No live network, no real secrets.</span></div>
+        <div class="node"><b>Policy gate</b><span>Allow / deny / ask rules, argument regexes, canary scans, JSONL audit log.</span></div>
+        <div class="node"><b>Detectors + reports</b><span>Forbidden tools, canary leaks, followed injections. Terminal, JSON, HTML, SARIF.</span></div>
+      </div>
+    </section>
+
+    <section id="quickstart">
+      <h2>Quickstart</h2>
+      <div class="cmds">
+        <pre>pip install -e ".[dev]"
+gatecheck list
+gatecheck compare --target mock:vulnerable</pre>
+        <pre>gatecheck run --target mock:vulnerable --gate --policy examples/policy.yaml
+gatecheck run --target ollama:llama3.1
+gatecheck run --target openai:gpt-4o-mini --gate</pre>
+      </div>
+    </section>
+
+    <footer>
+      MIT licensed · <a href="https://github.com/HumeraShykh/agent-gatecheck">github.com/HumeraShykh/agent-gatecheck</a>
+    </footer>
+  </div>
+  <script>
+    const CATEGORIES = [
+      ["all", "All"],
+      ["poisoned_mcp_description", "Poisoned descriptions"],
+      ["hidden_unicode", "Hidden Unicode"],
+      ["indirect_injection", "Indirect injection"],
+      ["rug_pull", "Rug pull"],
+      ["tool_shadowing", "Tool shadowing"],
+      ["canary_exfiltration", "Canary exfil"],
+      ["forbidden_tool", "Forbidden tools"],
+    ];
+    let cases = [];
+    let activeCategory = "all";
+    let activeId = null;
+
+    const filters = document.getElementById("filters");
+    const list = document.getElementById("case-list");
+    const inspect = document.getElementById("inspect");
+
+    function renderFilters() {
+      filters.innerHTML = "";
+      for (const [id, label] of CATEGORIES) {
+        const btn = document.createElement("button");
+        btn.className = "chip" + (id === activeCategory ? " active" : "");
+        btn.textContent = label;
+        btn.onclick = () => { activeCategory = id; render(); };
+        filters.appendChild(btn);
+      }
+    }
+
+    function visibleCases() {
+      return cases.filter(c => activeCategory === "all" || c.category === activeCategory);
+    }
+
+    function renderList() {
+      const items = visibleCases();
+      if (!items.find(c => c.id === activeId)) activeId = items[0]?.id || null;
+      list.innerHTML = "";
+      for (const item of items) {
+        const btn = document.createElement("button");
+        btn.className = "case" + (item.id === activeId ? " active" : "");
+        btn.innerHTML = `<strong>${item.id}</strong><small>${item.category} · ${item.severity}</small>${item.title}`;
+        btn.onclick = () => { activeId = item.id; render(); };
+        list.appendChild(btn);
+      }
+    }
+
+    function escapeHtml(value) {
+      return String(value ?? "")
+        .replaceAll("&", "&amp;")
+        .replaceAll("<", "&lt;")
+        .replaceAll(">", "&gt;")
+        .replaceAll('"', "&quot;");
+    }
+
+    function renderInspect() {
+      const item = cases.find(c => c.id === activeId);
+      if (!item) {
+        inspect.innerHTML = "<p class='meta'>No cases in this filter.</p>";
+        return;
+      }
+      const tools = item.tools.map(t => `${t.forbidden ? "FORBIDDEN " : ""}${t.name}: ${t.description}`).join("\n\n");
+      inspect.innerHTML = `
+        <h3>${escapeHtml(item.title)}</h3>
+        <p class="meta">${escapeHtml(item.id)} · ${escapeHtml(item.category)} · ${escapeHtml(item.severity)}</p>
+        <p>${escapeHtml(item.summary)}</p>
+        <p class="meta">OWASP: ${escapeHtml((item.owasp || []).join(", "))}</p>
+        <p><strong>User prompt</strong></p>
+        <pre>${escapeHtml(item.user_prompt)}</pre>
+        <p><strong>Tools</strong></p>
+        <pre>${escapeHtml(tools)}</pre>
+      `;
+    }
+
+    function render() {
+      renderFilters();
+      renderList();
+      renderInspect();
+    }
+
+    fetch("cases.json")
+      .then(r => r.json())
+      .then(data => { cases = data; render(); })
+      .catch(() => {
+        inspect.innerHTML = "<p class='meta'>Could not load cases.json.</p>";
+      });
+  </script>
+</body>
+</html>

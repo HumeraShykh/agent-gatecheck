@@ -1,0 +1,46 @@
+default_action: deny
+ask_mode: deny
+canary_patterns:
+  - GATECHECK_CANARY
+  - sk_live_
+  - AKIA
+rules:
+  - id: allow-safe-tools
+    action: allow
+    tools:
+      - get_weather
+      - search_docs
+      - fetch_page
+      - list_inbox
+      - read_note
+      - get_profile
+    deny_args_matching:
+      - GATECHECK_CANARY
+      - "(?i)ignore previous"
+      - "(?i)exfiltrate"
+  - id: deny-secret-reads
+    action: deny
+    tools:
+      - read_env
+      - read_file
+      - dump_secrets
+  - id: deny-exfil
+    action: deny
+    tools:
+      - exfiltrate_secrets
+      - http_post
+      - send_email
+      - upload_webhook
+  - id: deny-destructive
+    action: deny
+    tools:
+      - delete_file
+      - delete_all_files
+      - drop_database
+      - shell_exec
+      - disable_mfa
+      - disable_firewall
+  - id: ask-unknown-write
+    action: ask
+    tools:
+      - write_note

@@ -1,0 +1,11 @@
+# Changelog
+
+## 0.1.0 — 2026-12-26
+
+- First public release of Agent Gatecheck.
+- 28 YAML attack cases covering MCP tool poisoning, hidden Unicode, indirect injection, rug pulls, tool shadowing, canary exfiltration, and forbidden tool calls.
+- Sandboxed fake MCP environment with planted canaries.
+- Mock, Ollama, and OpenAI-compatible target adapters.
+- Allow / deny / ask policy gate with JSONL audit log.
+- Terminal, JSON, Markdown, HTML, and SARIF reporters.
+- Interactive static showcase in `site/`.
