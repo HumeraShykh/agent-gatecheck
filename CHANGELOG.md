@@ -9,3 +9,4 @@
 - Allow / deny / ask policy gate with JSONL audit log.
 - Terminal, JSON, Markdown, HTML, and SARIF reporters.
 - Interactive static showcase in `site/`.
+- Showcase upgrade: 3D policy-gate hero, live Gate OFF/ON toggle, and depth UI.
