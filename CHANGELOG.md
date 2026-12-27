@@ -2,6 +2,8 @@
 
 ## Unreleased
 
+- Upgraded the Astro console into a live 3D playground with packet-flow animation, bidirectional scroll zoom, and a sliding nav pill.
+- Fixed first-paint ASR counters so Gate OFF renders 100% before hydration.
 - Rebuilt the web showcase as an Astro security console with a Before/After ASR comparison and scenario inspector.
 - Added view transitions, staggered scroll reveals, animated ASR counters, and spotlight cards.
 - Kept the Python harness, CLI, and tests unchanged.

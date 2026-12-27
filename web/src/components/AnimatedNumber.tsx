@@ -8,14 +8,23 @@ interface Props {
 }
 
 export default function AnimatedNumber({ value, suffix = "", duration = 720, class: className }: Props) {
-  const [shown, setShown] = useState(0);
-  const fromRef = useRef(0);
+  const [shown, setShown] = useState(value);
+  const fromRef = useRef(value);
+  const hydrated = useRef(false);
 
   useEffect(() => {
     const reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
     if (reduce) {
       setShown(value);
       fromRef.current = value;
+      hydrated.current = true;
+      return;
+    }
+
+    if (!hydrated.current) {
+      hydrated.current = true;
+      fromRef.current = value;
+      setShown(value);
       return;
     }
 

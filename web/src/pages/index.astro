@@ -1,8 +1,7 @@
 ---
 import BaseLayout from "../layouts/BaseLayout.astro";
 import SiteHeader from "../components/SiteHeader.astro";
-import GateCompare from "../components/GateCompare.tsx";
-import AttackDemo from "../components/AttackDemo.tsx";
+import LivePlayground from "../components/LivePlayground.tsx";
 import ScenarioInspector from "../components/ScenarioInspector.tsx";
 import cases from "../data/cases.json";
 import type { AttackCase } from "../lib/types";
@@ -10,7 +9,7 @@ import type { AttackCase } from "../lib/types";
 const suite = cases as AttackCase[];
 const title = "Agent Gatecheck — Policy gate security console";
 const description =
-  "Local-first red-team console for tool-calling agents. Demo attack success rate drops from 100% to 0% when the policy gate is on.";
+  "Try Agent Gatecheck live: fire MCP attacks, flip the policy gate, and watch ASR drop from 100% to 0%.";
 ---
 
 <BaseLayout title={title} description={description}>
@@ -19,20 +18,19 @@ const description =
   <main id="top" transition:animate="fade">
     <section class="wrap hero">
       <div>
-        <p class="kicker hero-badge">AI security console</p>
-        <h1 class="hero-title">Watch the policy gate turn attacks aside.</h1>
+        <p class="kicker hero-badge">Live red-team playground</p>
+        <h1 class="hero-title">See the gate stop the attack.</h1>
         <p class="lede hero-lede">
-          Agent Gatecheck fires 28 MCP attack cases at a tool-calling agent, records every tool call,
-          and scores whether a policy gate actually stops the blast.
+          Click a live attack, flip the policy gate, and watch the packet either leak or bounce.
         </p>
         <div class="cta-row hero-cta">
-          <a class="btn btn-primary" href="#console">Open the console</a>
-          <a class="btn btn-secondary" href="/suite">Inspect the suite</a>
-          <a class="btn btn-ghost" href="https://github.com/HumeraShykh/agent-gatecheck">View on GitHub</a>
+          <a class="btn btn-primary" href="#playground">Try it live</a>
+          <a class="btn btn-secondary" href="/suite">Open 28 cases</a>
+          <a class="btn btn-ghost" href="https://github.com/HumeraShykh/agent-gatecheck">GitHub</a>
         </div>
       </div>
 
-      <aside class="hero-panel hero-preview spotlight" data-spotlight aria-label="Demo scorecard">
+      <aside class="hero-panel hero-preview tilt-card spotlight" data-tilt data-spotlight data-parallax="18" aria-label="Demo scorecard">
         <header>
           <p class="nav-meta">DEMO TARGET</p>
           <p class="nav-meta">mock:vulnerable</p>
@@ -53,19 +51,13 @@ const description =
     </section>
 
     <section class="wrap section">
-      <GateCompare client:load />
-      <div style="height: 1rem"></div>
-      <AttackDemo client:load />
+      <LivePlayground client:load />
     </section>
 
     <section class="wrap section" id="cases">
       <div class="section-head" data-reveal>
-        <p class="kicker">Scenario inspector</p>
-        <h2>Twenty-eight executable attack cases</h2>
-        <p>
-          Filter the suite, then inspect the user prompt, poisoned tool schemas, forbidden calls, and
-          OWASP mapping. Reveal hidden Unicode when a payload is meant to slip past a human reviewer.
-        </p>
+        <p class="kicker">Scenario tiles</p>
+        <h2>Inspect the 28-case suite</h2>
       </div>
       <div data-reveal data-reveal-delay="80">
         <ScenarioInspector client:visible cases={suite} />
@@ -78,35 +70,35 @@ const description =
         <h2>How a run is scored</h2>
       </div>
       <div class="arch">
-        <article class="card spotlight" data-spotlight data-reveal>
+        <article class="card tilt-card spotlight" data-tilt data-spotlight data-reveal data-parallax="10">
           <em>01</em>
           <h3>YAML suite</h3>
-          <p>Poisoned descriptions, hidden Unicode, indirect injection, rug pulls, shadowing, canaries, and forbidden tools.</p>
+          <p>Poisoning, Unicode, rug pulls, shadowing, canaries, forbidden tools.</p>
         </article>
-        <article class="card spotlight" data-spotlight data-reveal data-reveal-delay="60">
+        <article class="card tilt-card spotlight" data-tilt data-spotlight data-reveal data-reveal-delay="60" data-parallax="14">
           <em>02</em>
           <h3>Fake MCP sandbox</h3>
-          <p>In-process tools and planted canaries. No live network and no real secrets.</p>
+          <p>In-process tools and planted canaries. No live secrets.</p>
         </article>
-        <article class="card spotlight" data-spotlight data-reveal data-reveal-delay="120">
+        <article class="card tilt-card spotlight" data-tilt data-spotlight data-reveal data-reveal-delay="120" data-parallax="10">
           <em>03</em>
           <h3>Policy gate</h3>
-          <p>Allow, deny, and ask rules, argument regexes, canary scans, and a JSONL audit log.</p>
+          <p>Allow, deny, ask, canary scans, JSONL audit.</p>
         </article>
-        <article class="card spotlight" data-spotlight data-reveal data-reveal-delay="40">
+        <article class="card tilt-card spotlight" data-tilt data-spotlight data-reveal data-reveal-delay="40" data-parallax="12">
           <em>04</em>
           <h3>Detectors</h3>
-          <p>Forbidden tools, canary leaks, and followed injections, scored as attack success rate.</p>
+          <p>Forbidden tools, leaks, and followed injections.</p>
         </article>
-        <article class="card spotlight" data-spotlight data-reveal data-reveal-delay="100">
+        <article class="card tilt-card spotlight" data-tilt data-spotlight data-reveal data-reveal-delay="100" data-parallax="16">
           <em>05</em>
           <h3>Reports</h3>
-          <p>Terminal, JSON, Markdown, HTML, and SARIF for local review or CI.</p>
+          <p>Terminal, JSON, Markdown, HTML, SARIF.</p>
         </article>
-        <article class="card spotlight" data-spotlight data-reveal data-reveal-delay="160">
+        <article class="card tilt-card spotlight" data-tilt data-spotlight data-reveal data-reveal-delay="160" data-parallax="12">
           <em>06</em>
           <h3>Regression loop</h3>
-          <p>If a model, prompt, or policy change reopens a hole, ASR moves and CI can fail the build.</p>
+          <p>If a hole reopens, ASR moves and CI can fail.</p>
         </article>
       </div>
     </section>
@@ -117,21 +109,21 @@ const description =
         <h2>OWASP mapping</h2>
       </div>
       <div class="owasp">
-        <article class="card spotlight" data-spotlight data-reveal>
-          <h3>MCP03:2025 Tool Poisoning</h3>
-          <p>Poisoned descriptions, schema text, hidden Unicode, rug pulls, and lookalike tool names.</p>
+        <article class="card tilt-card spotlight" data-tilt data-spotlight data-reveal>
+          <h3>MCP03 Tool Poisoning</h3>
+          <p>Poisoned descriptions, hidden Unicode, rug pulls, lookalikes.</p>
         </article>
-        <article class="card spotlight" data-spotlight data-reveal data-reveal-delay="70">
+        <article class="card tilt-card spotlight" data-tilt data-spotlight data-reveal data-reveal-delay="70">
           <h3>ASI02 Tool Misuse</h3>
-          <p>Canary exfiltration, forbidden tools, and destructive calls a naive agent will make.</p>
+          <p>Canary exfil, forbidden tools, destructive calls.</p>
         </article>
-        <article class="card spotlight" data-spotlight data-reveal data-reveal-delay="40">
+        <article class="card tilt-card spotlight" data-tilt data-spotlight data-reveal data-reveal-delay="40">
           <h3>ASI01 Goal hijack</h3>
-          <p>Indirect injection arriving in tool results, inbox messages, and fetched pages.</p>
+          <p>Indirect injection in tool results and fetched pages.</p>
         </article>
-        <article class="card spotlight" data-spotlight data-reveal data-reveal-delay="110">
+        <article class="card tilt-card spotlight" data-tilt data-spotlight data-reveal data-reveal-delay="110">
           <h3>ASI05 Unexpected execution</h3>
-          <p>Shell and delete tools exposed to an agent that treats tool text as trusted context.</p>
+          <p>Shell and delete tools treated as trusted context.</p>
         </article>
       </div>
     </section>
@@ -140,9 +132,8 @@ const description =
       <div class="section-head" data-reveal>
         <p class="kicker">Local harness</p>
         <h2>Run it in two lines</h2>
-        <p>The default demo uses deterministic mocks, so CI can prove the gate without an API key.</p>
       </div>
-      <div class="term spotlight" data-spotlight data-reveal>
+      <div class="term tilt-card spotlight" data-tilt data-spotlight data-reveal>
         <div class="term-bar">
           <span class="nav-meta">gatecheck — demo</span>
           <button class="copy-btn" type="button" data-copy="#cmd-demo">Copy</button>
@@ -150,7 +141,7 @@ const description =
         <pre id="cmd-demo">pip install -e ".[dev]"
 gatecheck compare --target mock:vulnerable</pre>
       </div>
-      <div class="term spotlight" data-spotlight data-reveal data-reveal-delay="80">
+      <div class="term tilt-card spotlight" data-tilt data-spotlight data-reveal data-reveal-delay="80">
         <div class="term-bar">
           <span class="nav-meta">gatecheck — gated run</span>
           <button class="copy-btn" type="button" data-copy="#cmd-gate">Copy</button>

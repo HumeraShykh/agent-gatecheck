@@ -96,10 +96,11 @@ export default function ScenarioInspector({ cases }: Props) {
             {visible.map((item, index) => (
               <button
                 key={item.id}
-                class={`case-btn spotlight ${selected.id === item.id ? "active" : ""}`}
+                class={`case-btn tilt-card spotlight ${selected.id === item.id ? "active" : ""}`}
                 type="button"
                 role="option"
                 aria-selected={selected.id === item.id}
+                data-tilt
                 data-spotlight
                 style={{ animationDelay: `${Math.min(index, 10) * 35}ms` }}
                 onClick={() => setActiveId(item.id)}

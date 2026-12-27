@@ -15,12 +15,9 @@ const suite = cases as AttackCase[];
   <SiteHeader />
   <main id="top" class="wrap suite-page" transition:animate="slide">
     <section class="section-head" data-reveal>
-      <p class="kicker">Scenario inspector</p>
+      <p class="kicker">Scenario tiles</p>
       <h1>Twenty-eight executable attack cases</h1>
-      <p class="lede">
-        Filter the suite, open a case, and reveal hidden Unicode when a payload is meant to slip past
-        a human reviewer.
-      </p>
+      <p class="lede">Filter, open a case, and reveal hidden Unicode.</p>
     </section>
     <div data-reveal data-reveal-delay="80">
       <ScenarioInspector client:load cases={suite} />
