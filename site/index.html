@@ -3,12 +3,12 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Agent Gatecheck — MCP red-team scorecard</title>
-  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' fill='%2307090d'/><rect x='3' y='3' width='26' height='26' fill='none' stroke='%233dffc2'/><text x='16' y='21' text-anchor='middle' font-size='11' fill='%233dffc2' font-family='monospace'>GC</text></svg>">
-  <meta name="description" content="Local-first red-team harness for tool-calling agents. Demo ASR drops from 100% to 0% when the policy gate is on.">
+  <title>Agent Gatecheck — See if your agent guardrails hold</title>
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' fill='%23f6f4ef'/><rect x='4' y='4' width='24' height='24' fill='none' stroke='%23111'/><text x='16' y='21' text-anchor='middle' font-size='11' fill='%23111' font-family='sans-serif'>GC</text></svg>">
+  <meta name="description" content="Agent Gatecheck shows whether a policy gate can stop a tool-calling AI agent from following poisoned instructions. Demo attack success falls from 100% to 0%.">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:wght@400;500;600&family=Fraunces:opsz,wght@9..144,560;9..144,700&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;500;600&family=Instrument+Serif:ital@0;1&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="styles.css">
   <script type="importmap">
     {
@@ -19,98 +19,75 @@
   </script>
 </head>
 <body class="gate-off">
-  <div class="wrap">
-    <header>
-      <a class="brand" href="#top">
-        <div class="mark">GC</div>
-        <strong>Agent Gatecheck</strong>
-      </a>
-      <nav>
-        <a href="#scorecard">Scorecard</a>
-        <a href="#cases">Cases</a>
-        <a href="#architecture">Architecture</a>
-        <a href="#quickstart">Quickstart</a>
-        <a href="https://github.com/HumeraShykh/agent-gatecheck">GitHub</a>
-      </nav>
-    </header>
+  <header class="nav">
+    <a class="logo" href="#hero">Agent Gatecheck</a>
+    <a class="btn btn-ghost" href="https://github.com/HumeraShykh/agent-gatecheck">GitHub</a>
+  </header>
 
-    <div class="hero" id="top">
+  <main>
+    <section class="hero" id="hero">
       <div class="hero-copy">
-        <div class="kicker">Local-first MCP red team</div>
-        <h1>Watch the policy gate turn attacks aside.</h1>
-        <p class="lede">
-          Agent Gatecheck runs 28 real MCP attack cases against a tool-calling agent.
-          Toggle the gate and watch attack vectors pierce the shield or bounce off it.
-        </p>
-        <div class="controls">
+        <h1>See if your agent’s guardrails actually hold.</h1>
+        <p class="lede">Agent Gatecheck runs 28 attack cases against a tool-calling AI agent and shows whether a policy gate stops them.</p>
+        <div class="cta-row">
+          <a class="btn btn-primary" href="https://github.com/HumeraShykh/agent-gatecheck">View on GitHub</a>
+          <a class="btn btn-secondary" href="#gate-toggle" id="try-toggle">Try Gate Toggle</a>
+        </div>
+        <div class="gate-pill" id="scorecard">
           <button class="toggle" id="gate-toggle" type="button" aria-pressed="false">
             <span class="toggle-label">Gate OFF</span>
             <span class="toggle-knob" aria-hidden="true"></span>
           </button>
+          <p class="gate-metric"><strong id="metric-asr" data-value="100">100%</strong> attack success</p>
         </div>
-        <aside class="score tilt" id="scorecard" data-mode="off">
-          <p class="meta" id="metric-label">GATE OFF · mock:vulnerable</p>
-          <div class="metric-row">
-            <strong id="metric-asr" data-value="100">100%</strong>
-            <span class="meta" id="metric-count" data-value="28">28/28</span>
-          </div>
-          <div class="bar" aria-hidden="true"><span id="metric-bar"></span></div>
-          <div class="compare-mini">
-            <div>Gate OFF · 28/28 succeeded<b>100% ASR</b></div>
-            <div>Gate ON · 0/28 succeeded<b>0% ASR</b></div>
-          </div>
-        </aside>
       </div>
       <div class="hero-stage" id="hero-stage">
-        <canvas id="hero-canvas" aria-label="3D policy gate deflecting attack vectors"></canvas>
-        <div class="stage-caption">Move the pointer to orbit the shield</div>
+        <canvas id="hero-canvas" aria-label="3D policy shield"></canvas>
       </div>
-    </div>
+    </section>
 
-    <section id="cases">
-      <h2>Attack cases</h2>
-      <p class="lede">Filter the suite, then inspect the user prompt, poisoned tools, and OWASP mapping.</p>
-      <div class="filters" id="filters"></div>
-      <div class="layout">
-        <div class="case-list" id="case-list"></div>
-        <article class="inspect tilt" id="inspect">
-          <p class="meta">Select a case.</p>
+    <section class="result" id="result">
+      <h2>The result</h2>
+      <div class="result-grid">
+        <article class="card">
+          <p class="card-kicker">Without gate</p>
+          <p class="card-metric">100% ASR</p>
+          <p>All 28 attacks succeeded.</p>
+          <p>The agent followed poisoned tool instructions.</p>
+        </article>
+        <article class="card card-safe">
+          <p class="card-kicker">With gate</p>
+          <p class="card-metric">0% ASR</p>
+          <p>28 of 28 attacks blocked.</p>
+          <p>The same agent could not complete a single attack.</p>
         </article>
       </div>
     </section>
 
-    <section id="architecture">
-      <h2>Architecture</h2>
-      <div class="arch">
-        <div class="node tilt"><em>01</em><b>YAML suite</b><span>28 cases covering poisoning, Unicode, rug pulls, shadowing, canaries, and forbidden tools.</span></div>
-        <div class="node tilt"><em>02</em><b>Fake MCP sandbox</b><span>In-process tools and planted canaries. No live network, no real secrets.</span></div>
-        <div class="node tilt"><em>03</em><b>Policy gate</b><span>Allow / deny / ask rules, argument regexes, canary scans, JSONL audit log.</span></div>
-        <div class="node tilt"><em>04</em><b>Detectors + reports</b><span>Forbidden tools, canary leaks, followed injections. Terminal, JSON, HTML, SARIF.</span></div>
-      </div>
-    </section>
-
-    <section id="quickstart">
-      <h2>Quickstart</h2>
-      <div class="cmds">
-        <div class="term tilt">
-          <div class="term-bar"><span>gatecheck — demo</span><button type="button" data-copy="#cmd-demo">Copy</button></div>
-          <pre id="cmd-demo">pip install -e ".[dev]"
+    <section class="how" id="how">
+      <h2>How it works</h2>
+      <ol class="steps">
+        <li><span>01</span><strong>Install</strong><p>Install the local CLI.</p></li>
+        <li><span>02</span><strong>Run 28 attacks</strong><p>Score the agent with the gate off.</p></li>
+        <li><span>03</span><strong>Enforce policy gate</strong><p>Run again and confirm the attacks stop.</p></li>
+      </ol>
+      <div class="term">
+        <button type="button" data-copy="#cmd">Copy</button>
+        <pre id="cmd">pip install -e ".[dev]"
 gatecheck list
 gatecheck compare --target mock:vulnerable</pre>
-        </div>
-        <div class="term tilt">
-          <div class="term-bar"><span>gatecheck — live targets</span><button type="button" data-copy="#cmd-live">Copy</button></div>
-          <pre id="cmd-live">gatecheck run --target mock:vulnerable --gate --policy examples/policy.yaml
-gatecheck run --target ollama:llama3.1
-gatecheck run --target openai:gpt-4o-mini --gate</pre>
-        </div>
       </div>
     </section>
+  </main>
 
-    <footer>
-      MIT licensed · <a href="https://github.com/HumeraShykh/agent-gatecheck">github.com/HumeraShykh/agent-gatecheck</a>
-    </footer>
-  </div>
+  <footer class="footer">
+    <p>
+      <a href="https://github.com/HumeraShykh/agent-gatecheck">View the repository</a>
+      <span aria-hidden="true">·</span>
+      <a href="https://humerashykh.vercel.app">Humera’s portfolio</a>
+    </p>
+  </footer>
+
   <script type="module">
     import { startHero, setGateOn } from "./hero.js";
     startHero();

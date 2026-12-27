@@ -26,7 +26,7 @@ function makeRenderer() {
     powerPreference: "high-performance",
   });
   renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 2));
-  renderer.setClearColor(0x000000, 0);
+  renderer.setClearColor(0x0c1014, 1);
   return renderer;
 }
 
