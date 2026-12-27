@@ -9,12 +9,13 @@ const onSuite = path.startsWith("/suite");
       <img src="/favicon.svg" alt="" width="32" height="32" />
       <span>Agent Gatecheck</span>
     </a>
-    <nav class="nav-links" aria-label="Primary">
-      <a href={onSuite ? "/#console" : "#console"}>Console</a>
-      <a href="/suite" aria-current={onSuite ? "page" : undefined}>Cases</a>
-      <a href={onSuite ? "/#architecture" : "#architecture"}>Architecture</a>
-      <a href={onSuite ? "/#quickstart" : "#quickstart"}>Quickstart</a>
-      <a href="https://github.com/HumeraShykh/agent-gatecheck">GitHub</a>
+    <nav class="nav-links" aria-label="Primary" data-nav-rail>
+      <span class="nav-pill" data-nav-pill aria-hidden="true"></span>
+      <a href={onSuite ? "/#playground" : "#playground"} data-nav-link="playground">Play</a>
+      <a href="/suite" data-nav-link="suite" aria-current={onSuite ? "page" : undefined}>Cases</a>
+      <a href={onSuite ? "/#architecture" : "#architecture"} data-nav-link="architecture">Flow</a>
+      <a href={onSuite ? "/#quickstart" : "#quickstart"} data-nav-link="quickstart">Run</a>
+      <a class="nav-cta" href="https://github.com/HumeraShykh/agent-gatecheck">GitHub</a>
     </nav>
   </div>
 </header>
