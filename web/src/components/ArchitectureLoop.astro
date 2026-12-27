@@ -1,0 +1,35 @@
+---
+---
+
+<figure class="arch-loop tilt-card" data-tilt data-reveal data-parallax="12">
+  <svg viewBox="0 0 720 180" role="img" aria-label="Animated scoring loop">
+    <defs>
+      <marker id="arrow" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+        <path d="M 0 0 L 10 5 L 0 10 z" fill="#4f46e5"></path>
+      </marker>
+    </defs>
+    <path class="loop-track" d="M70 90 H650" marker-end="url(#arrow)"></path>
+    <circle class="loop-dot" r="6"></circle>
+    <g class="loop-node">
+      <rect x="18" y="52" width="104" height="76" rx="16"></rect>
+      <text x="70" y="96">SUITE</text>
+    </g>
+    <g class="loop-node">
+      <rect x="168" y="52" width="104" height="76" rx="16"></rect>
+      <text x="220" y="96">SANDBOX</text>
+    </g>
+    <g class="loop-node gate">
+      <rect x="318" y="52" width="104" height="76" rx="16"></rect>
+      <text x="370" y="96">GATE</text>
+    </g>
+    <g class="loop-node">
+      <rect x="468" y="52" width="104" height="76" rx="16"></rect>
+      <text x="520" y="96">DETECT</text>
+    </g>
+    <g class="loop-node">
+      <rect x="598" y="52" width="104" height="76" rx="16"></rect>
+      <text x="650" y="96">ASR</text>
+    </g>
+  </svg>
+  <figcaption>Suite → sandbox → gate → detectors → ASR</figcaption>
+</figure>

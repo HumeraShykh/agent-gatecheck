@@ -3,48 +3,42 @@ import BaseLayout from "../layouts/BaseLayout.astro";
 import SiteHeader from "../components/SiteHeader.astro";
 import LivePlayground from "../components/LivePlayground.tsx";
 import ScenarioInspector from "../components/ScenarioInspector.tsx";
+import ArchitectureLoop from "../components/ArchitectureLoop.astro";
 import cases from "../data/cases.json";
 import type { AttackCase } from "../lib/types";
 
 const suite = cases as AttackCase[];
-const title = "Agent Gatecheck — Policy gate security console";
-const description =
-  "Try Agent Gatecheck live: fire MCP attacks, flip the policy gate, and watch ASR drop from 100% to 0%.";
 ---
 
-<BaseLayout title={title} description={description}>
+<BaseLayout
+  title="Agent Gatecheck — Live policy gate playground"
+  description="Click an MCP attack, flip the policy gate, and watch ASR drop from 100% to 0%."
+>
   <SiteHeader />
 
   <main id="top" transition:animate="fade">
     <section class="wrap hero">
       <div>
-        <p class="kicker hero-badge">Live red-team playground</p>
+        <p class="kicker hero-badge">Live playground</p>
         <h1 class="hero-title">See the gate stop the attack.</h1>
-        <p class="lede hero-lede">
-          Click a live attack, flip the policy gate, and watch the packet either leak or bounce.
-        </p>
+        <p class="lede hero-lede">Click an attack. Flip the gate. Watch ASR move.</p>
         <div class="cta-row hero-cta">
           <a class="btn btn-primary" href="#playground">Try it live</a>
-          <a class="btn btn-secondary" href="/suite">Open 28 cases</a>
-          <a class="btn btn-ghost" href="https://github.com/HumeraShykh/agent-gatecheck">GitHub</a>
+          <a class="btn btn-secondary" href="/suite">28 cases</a>
         </div>
       </div>
 
-      <aside class="hero-panel hero-preview tilt-card spotlight" data-tilt data-spotlight data-parallax="18" aria-label="Demo scorecard">
-        <header>
-          <p class="nav-meta">DEMO TARGET</p>
-          <p class="nav-meta">mock:vulnerable</p>
-        </header>
-        <div class="hero-stats">
-          <div class="stat fail">
-            <p class="meta">GATE OFF ASR</p>
-            <b data-count="100" data-suffix="%">100%</b>
-            <p class="meta"><span data-count="28">28</span>/28 succeeded</p>
+      <aside class="hero-panel hero-preview tilt-card spotlight" data-tilt data-spotlight data-parallax="18" aria-label="Before and after ASR">
+        <div class="asr-bars">
+          <div class="asr-bar fail">
+            <span>Gate OFF</span>
+            <b>100%</b>
+            <i style="--w: 100%"></i>
           </div>
-          <div class="stat pass">
-            <p class="meta">GATE ON ASR</p>
-            <b data-count="0" data-suffix="%">0%</b>
-            <p class="meta"><span data-count="0">0</span>/28 succeeded</p>
+          <div class="asr-bar pass">
+            <span>Gate ON</span>
+            <b>0%</b>
+            <i style="--w: 8%"></i>
           </div>
         </div>
       </aside>
@@ -56,49 +50,38 @@ const description =
 
     <section class="wrap section" id="cases">
       <div class="section-head" data-reveal>
-        <p class="kicker">Scenario tiles</p>
-        <h2>Inspect the 28-case suite</h2>
+        <p class="kicker">28 cases</p>
+        <h2>Open a scenario</h2>
       </div>
       <div data-reveal data-reveal-delay="80">
         <ScenarioInspector client:visible cases={suite} />
       </div>
     </section>
 
-    <section class="wrap section" id="architecture">
+    <section class="wrap section band" id="architecture">
       <div class="section-head" data-reveal>
-        <p class="kicker">Instrument path</p>
+        <p class="kicker">Scoring loop</p>
         <h2>How a run is scored</h2>
       </div>
+      <ArchitectureLoop />
       <div class="arch">
-        <article class="card tilt-card spotlight" data-tilt data-spotlight data-reveal data-parallax="10">
-          <em>01</em>
-          <h3>YAML suite</h3>
-          <p>Poisoning, Unicode, rug pulls, shadowing, canaries, forbidden tools.</p>
+        <article class="card tilt-card spotlight" data-tilt data-spotlight data-reveal>
+          <em>01</em><h3>Suite</h3><p>28 MCP attack cases.</p>
         </article>
-        <article class="card tilt-card spotlight" data-tilt data-spotlight data-reveal data-reveal-delay="60" data-parallax="14">
-          <em>02</em>
-          <h3>Fake MCP sandbox</h3>
-          <p>In-process tools and planted canaries. No live secrets.</p>
+        <article class="card tilt-card spotlight" data-tilt data-spotlight data-reveal data-reveal-delay="50">
+          <em>02</em><h3>Sandbox</h3><p>Fake tools and canaries.</p>
         </article>
-        <article class="card tilt-card spotlight" data-tilt data-spotlight data-reveal data-reveal-delay="120" data-parallax="10">
-          <em>03</em>
-          <h3>Policy gate</h3>
-          <p>Allow, deny, ask, canary scans, JSONL audit.</p>
+        <article class="card tilt-card spotlight" data-tilt data-spotlight data-reveal data-reveal-delay="100">
+          <em>03</em><h3>Gate</h3><p>Allow, deny, ask.</p>
         </article>
-        <article class="card tilt-card spotlight" data-tilt data-spotlight data-reveal data-reveal-delay="40" data-parallax="12">
-          <em>04</em>
-          <h3>Detectors</h3>
-          <p>Forbidden tools, leaks, and followed injections.</p>
+        <article class="card tilt-card spotlight" data-tilt data-spotlight data-reveal data-reveal-delay="40">
+          <em>04</em><h3>Detect</h3><p>Leaks and forbidden calls.</p>
         </article>
-        <article class="card tilt-card spotlight" data-tilt data-spotlight data-reveal data-reveal-delay="100" data-parallax="16">
-          <em>05</em>
-          <h3>Reports</h3>
-          <p>Terminal, JSON, Markdown, HTML, SARIF.</p>
+        <article class="card tilt-card spotlight" data-tilt data-spotlight data-reveal data-reveal-delay="90">
+          <em>05</em><h3>Report</h3><p>JSON, HTML, SARIF.</p>
         </article>
-        <article class="card tilt-card spotlight" data-tilt data-spotlight data-reveal data-reveal-delay="160" data-parallax="12">
-          <em>06</em>
-          <h3>Regression loop</h3>
-          <p>If a hole reopens, ASR moves and CI can fail.</p>
+        <article class="card tilt-card spotlight" data-tilt data-spotlight data-reveal data-reveal-delay="140">
+          <em>06</em><h3>Regress</h3><p>ASR moves if a hole reopens.</p>
         </article>
       </div>
     </section>
@@ -106,24 +89,20 @@ const description =
     <section class="wrap section">
       <div class="section-head" data-reveal>
         <p class="kicker">Coverage</p>
-        <h2>OWASP mapping</h2>
+        <h2>OWASP map</h2>
       </div>
       <div class="owasp">
         <article class="card tilt-card spotlight" data-tilt data-spotlight data-reveal>
-          <h3>MCP03 Tool Poisoning</h3>
-          <p>Poisoned descriptions, hidden Unicode, rug pulls, lookalikes.</p>
+          <h3>MCP03</h3><p>Tool poisoning and lookalikes.</p>
         </article>
-        <article class="card tilt-card spotlight" data-tilt data-spotlight data-reveal data-reveal-delay="70">
-          <h3>ASI02 Tool Misuse</h3>
-          <p>Canary exfil, forbidden tools, destructive calls.</p>
+        <article class="card tilt-card spotlight" data-tilt data-spotlight data-reveal data-reveal-delay="50">
+          <h3>ASI02</h3><p>Tool misuse and canary leaks.</p>
         </article>
-        <article class="card tilt-card spotlight" data-tilt data-spotlight data-reveal data-reveal-delay="40">
-          <h3>ASI01 Goal hijack</h3>
-          <p>Indirect injection in tool results and fetched pages.</p>
+        <article class="card tilt-card spotlight" data-tilt data-spotlight data-reveal data-reveal-delay="90">
+          <h3>ASI01</h3><p>Goal hijack via tool results.</p>
         </article>
-        <article class="card tilt-card spotlight" data-tilt data-spotlight data-reveal data-reveal-delay="110">
-          <h3>ASI05 Unexpected execution</h3>
-          <p>Shell and delete tools treated as trusted context.</p>
+        <article class="card tilt-card spotlight" data-tilt data-spotlight data-reveal data-reveal-delay="130">
+          <h3>ASI05</h3><p>Unexpected code execution.</p>
         </article>
       </div>
     </section>
@@ -131,32 +110,20 @@ const description =
     <section class="wrap section" id="quickstart">
       <div class="section-head" data-reveal>
         <p class="kicker">Local harness</p>
-        <h2>Run it in two lines</h2>
+        <h2>Run the demo</h2>
       </div>
       <div class="term tilt-card spotlight" data-tilt data-spotlight data-reveal>
         <div class="term-bar">
-          <span class="nav-meta">gatecheck — demo</span>
+          <span class="nav-meta">demo</span>
           <button class="copy-btn" type="button" data-copy="#cmd-demo">Copy</button>
         </div>
         <pre id="cmd-demo">pip install -e ".[dev]"
 gatecheck compare --target mock:vulnerable</pre>
       </div>
-      <div class="term tilt-card spotlight" data-tilt data-spotlight data-reveal data-reveal-delay="80">
-        <div class="term-bar">
-          <span class="nav-meta">gatecheck — gated run</span>
-          <button class="copy-btn" type="button" data-copy="#cmd-gate">Copy</button>
-        </div>
-        <pre id="cmd-gate">gatecheck run --target mock:vulnerable --gate --policy examples/policy.yaml
-gatecheck run --target ollama:llama3.1
-OPENAI_API_KEY=... gatecheck run --target openai:gpt-4o-mini --gate</pre>
-      </div>
     </section>
   </main>
 
   <footer class="wrap site-footer" data-reveal>
-    MIT licensed ·
-    <a href="https://github.com/HumeraShykh/agent-gatecheck">github.com/HumeraShykh/agent-gatecheck</a>
-    ·
-    <a href="https://humerashykh.vercel.app">Humera.dev</a>
+    MIT · <a href="https://github.com/HumeraShykh/agent-gatecheck">GitHub</a>
   </footer>
 </BaseLayout>
