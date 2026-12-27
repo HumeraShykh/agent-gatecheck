@@ -11,7 +11,7 @@
 
 Agent Gatecheck fires a fixed suite of MCP-style attacks at an agent, records every tool call, and scores whether a policy gate actually stops the blast. No hosted scanner required. The default demo uses deterministic mocks so CI can prove the gate without an API key.
 
-Showcase: open [`site/index.html`](site/index.html) or deploy the repo on Vercel (`outputDirectory: site`).
+Showcase: run `npm install && npm run dev` and open the Astro console, or deploy the repo on Vercel. Production: [https://agent-gatecheck.vercel.app](https://agent-gatecheck.vercel.app).
 
 Repository: [https://github.com/HumeraShykh/agent-gatecheck](https://github.com/HumeraShykh/agent-gatecheck)
 
@@ -145,6 +145,9 @@ pip install -e ".[dev]"
 ruff check .
 pytest
 gatecheck compare --target mock:vulnerable
+
+npm install
+npm run build
 ```
 
 ## License

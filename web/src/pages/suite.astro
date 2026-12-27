@@ -1,0 +1,33 @@
+---
+import BaseLayout from "../layouts/BaseLayout.astro";
+import SiteHeader from "../components/SiteHeader.astro";
+import ScenarioInspector from "../components/ScenarioInspector.tsx";
+import cases from "../data/cases.json";
+import type { AttackCase } from "../lib/types";
+
+const suite = cases as AttackCase[];
+---
+
+<BaseLayout
+  title="Attack suite — Agent Gatecheck"
+  description="Inspect all 28 Agent Gatecheck attack cases, poisoned tool schemas, and hidden Unicode payloads."
+>
+  <SiteHeader />
+  <main id="top" class="wrap suite-page" transition:animate="slide">
+    <section class="section-head" data-reveal>
+      <p class="kicker">Scenario inspector</p>
+      <h1>Twenty-eight executable attack cases</h1>
+      <p class="lede">
+        Filter the suite, open a case, and reveal hidden Unicode when a payload is meant to slip past
+        a human reviewer.
+      </p>
+    </section>
+    <div data-reveal data-reveal-delay="80">
+      <ScenarioInspector client:load cases={suite} />
+    </div>
+  </main>
+  <footer class="wrap site-footer">
+    MIT licensed ·
+    <a href="https://github.com/HumeraShykh/agent-gatecheck">github.com/HumeraShykh/agent-gatecheck</a>
+  </footer>
+</BaseLayout>
