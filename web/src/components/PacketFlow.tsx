@@ -13,9 +13,9 @@ export default function PacketFlow({ gateOn, attackLabel }: Props) {
       <svg viewBox="0 0 640 220" role="img">
         <defs>
           <linearGradient id="flow-line" x1="0" x2="1">
-            <stop offset="0%" stop-color="#3ee0ff" />
-            <stop offset="50%" stop-color="#f0c14d" />
-            <stop offset="100%" stop-color={gateOn ? "#f0c14d" : "#ff6b5a"} />
+            <stop offset="0%" stop-color="#0f766e" />
+            <stop offset="50%" stop-color="#d97706" />
+            <stop offset="100%" stop-color={gateOn ? "#d97706" : "#e11d48"} />
           </linearGradient>
           <filter id="glow">
             <feGaussianBlur stdDeviation="3.5" result="blur" />

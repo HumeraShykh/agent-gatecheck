@@ -61,7 +61,7 @@ export default function LivePlayground() {
       <div class="console-head">
         <div>
           <p class="kicker">Try it live</p>
-          <h2>Fire an attack. Flip the gate.</h2>
+          <h2>Attack. Gate. Result.</h2>
         </div>
         <button
           class={`gate-switch compact ${gateOn ? "on" : "off"}`}
