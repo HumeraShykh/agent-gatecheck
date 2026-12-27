@@ -19,6 +19,13 @@ gatecheck list
 gatecheck compare --target mock:vulnerable
 ```
 
+Frontend:
+
+```bash
+npm install
+npm run build
+```
+
 ## Adding an attack case
 
 1. Add a YAML file under `src/agent_gatecheck/suites/default/`.

@@ -1,5 +1,11 @@
 # Changelog
 
+## Unreleased
+
+- Rebuilt the web showcase as an Astro security console with a Before/After ASR comparison and scenario inspector.
+- Added view transitions, staggered scroll reveals, animated ASR counters, and spotlight cards.
+- Kept the Python harness, CLI, and tests unchanged.
+
 ## 0.1.0 — 2026-12-26
 
 - First public release of Agent Gatecheck.

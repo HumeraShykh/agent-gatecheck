@@ -16,3 +16,7 @@ gatecheck-audit.jsonl
 /policy.yaml
 .DS_Store
 .vercel/
+node_modules/
+dist/
+.astro/
+npm-debug.log*
