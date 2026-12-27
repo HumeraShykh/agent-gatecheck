@@ -135,7 +135,7 @@ pre,
 #architecture,
 #quickstart,
 #top {
-  scroll-margin-top: 5.2rem;
+  scroll-margin-top: 5.6rem;
 }
 
 .nav {
@@ -996,6 +996,14 @@ html.motion-ready [data-reveal].is-revealed,
     align-items: flex-start;
     flex-direction: column;
     padding: 0.85rem 0;
+  }
+
+  #console,
+  #cases,
+  #architecture,
+  #quickstart,
+  #top {
+    scroll-margin-top: 8.6rem;
   }
 
   .hero {
